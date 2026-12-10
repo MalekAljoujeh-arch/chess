@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Rochade</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Rochade">
+  <meta name="theme-color" content="#1c2126">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sprite" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand" id="logo">
+      <img src="icons/icon-192.png" alt="" class="brand-icon" draggable="false">
+      <span class="brand-name">Rochade</span>
+    </div>
+    <button class="icon-btn" id="menuBtn" aria-label="Menü">
+      <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+    </button>
+  </header>
+
+  <main class="game">
+    <div class="player" id="playerTop">
+      <div class="player-name"><span class="swatch"></span><span class="pname"></span></div>
+      <div class="captured"></div>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" id="board"></div>
+    </div>
+
+    <div class="player" id="playerBottom">
+      <div class="player-name"><span class="swatch"></span><span class="pname"></span></div>
+      <div class="captured"></div>
+    </div>
+
+    <div class="status" id="status"></div>
+    <div class="moves" id="moves"></div>
+
+    <div class="actions">
+      <button class="act" id="undoBtn">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Zurück</span>
+      </button>
+      <button class="act" id="flipBtn">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Drehen</span>
+      </button>
+      <button class="act" id="newBtn">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Neu</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Menü -->
+  <div class="sheet-backdrop" id="menu" hidden>
+    <div class="sheet">
+      <button class="sheet-item" data-action="new">Neue Partie</button>
+      <button class="sheet-item" data-action="undo">Zug zurücknehmen</button>
+      <button class="sheet-item" data-action="flip">Brett drehen</button>
+      <button class="sheet-item" data-action="names">Spielernamen ändern</button>
+      <button class="sheet-item muted" data-action="close">Abbrechen</button>
+    </div>
+  </div>
+
+  <!-- Umwandlung -->
+  <div class="sheet-backdrop" id="promo" hidden>
+    <div class="promo-box" id="promoBox"></div>
+  </div>
+
+  <!-- Partieende / allgemeiner Dialog -->
+  <div class="sheet-backdrop" id="dialog" hidden>
+    <div class="dialog">
+      <h2 id="dialogTitle"></h2>
+      <div id="dialogBody"></div>
+      <div class="dialog-buttons" id="dialogButtons"></div>
+    </div>
+  </div>
+
+  <!-- Versteckte Einstellungen (Logo lange drücken) -->
+  <div class="sheet-backdrop" id="secret" hidden>
+    <div class="dialog">
+      <h2>Über Rochade</h2>
+      <p class="small">Version 1.4.2</p>
+      <div class="setting">
+        <label>Hilfe für</label>
+        <div class="seg" data-key="hintColor">
+          <button data-val="w">Weiß</button><button data-val="b">Schwarz</button><button data-val="off">Aus</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label>Anzeige</label>
+        <div class="seg" data-key="hintStyle">
+          <button data-val="coords">Koordinaten</button><button data-val="dot">Punkt (halten)</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label>Menschlich spielen</label>
+        <div class="seg" data-key="human">
+          <button data-val="on">An</button><button data-val="off">Aus</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label>Bedenkzeit Engine</label>
+        <div class="seg" data-key="thinkMs">
+          <button data-val="700">Kurz</button><button data-val="1500">Normal</button><button data-val="3000">Lang</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label>Startfeld auch markieren (nur Punkt)</label>
+        <div class="seg" data-key="markFrom">
+          <button data-val="on">An</button><button data-val="off">Aus</button>
+        </div>
+      </div>
+      <p class="small" id="engineState"></p>
+      <div class="dialog-buttons"><button class="btn primary" id="secretClose">Fertig</button></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
