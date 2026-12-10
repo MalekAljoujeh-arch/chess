@@ -4,7 +4,7 @@ import { Chess } from './lib/chess.js';
 const LS_SETTINGS = 'rochade.settings';
 const LS_GAME = 'rochade.game';
 
-const DEFAULT_SETTINGS = { hintColor: 'w', human: 'on', thinkMs: '1500', markFrom: 'off' };
+const DEFAULT_SETTINGS = { hintColor: 'w', human: 'on', thinkMs: '1500', markFrom: 'off', hintStyle: 'coords' };
 const settings = { ...DEFAULT_SETTINGS, ...readJSON(LS_SETTINGS, {}) };
 
 function readJSON(key, fallback) {
@@ -161,7 +161,7 @@ function requestHint() {
     if (game.fen() !== fen) return;
     const move = chooseMove(fen, lines);
     hint = { fen, move, from: move.slice(0, 2), to: move.slice(2, 4) };
-    if (holding) peekedFens.add(fen);
+    if (holding || settings.hintStyle === 'coords') peekedFens.add(fen);
     renderHint();
   });
 }
@@ -222,7 +222,17 @@ function render() {
 
 function renderHint() {
   boardEl.querySelectorAll('.hint').forEach(n => n.remove());
-  if (!holding || !hint || hint.fen !== game.fen()) return;
+  boardEl.querySelectorAll('.coord.hl').forEach(n => n.classList.remove('hl'));
+  if (!hint || hint.fen !== game.fen()) return;
+  if (settings.hintStyle === 'coords') {
+    // Zielfeld steckt in den Brettkoordinaten: Buchstabe und Zahl des Zielfelds sind minimal kräftiger
+    for (const c of boardEl.querySelectorAll('.coord')) {
+      if ((c.classList.contains('file') && c.textContent === hint.to[0]) ||
+          (c.classList.contains('rank') && c.textContent === hint.to[1])) c.classList.add('hl');
+    }
+    return;
+  }
+  if (!holding) return;
   const add = sq => boardEl.querySelector(`[data-sq="${sq}"]`)?.insertAdjacentHTML('beforeend', '<div class="hint"></div>');
   add(hint.to);
   if (settings.markFrom === 'on') add(hint.from);
@@ -445,7 +455,7 @@ function showReveal() {
     return `<span class="no">${e.no}${e.color === 'w' ? '.' : '...'}</span><span>${e.san}</span>${status}`;
   }).join('');
   const body = helped.length ? `
-    <p>Ich hatte heimlich Stockfish 19 als Souffleur. Wenn ich unten auf meine Leiste gedrückt habe, hat mir ein winziger Punkt das beste Feld gezeigt.</p>
+    <p>Ich hatte heimlich Stockfish 19 als Souffleur. ${settings.hintStyle === 'coords' ? 'Das Zielfeld stand die ganze Zeit in den Brettkoordinaten: Buchstabe und Zahl des besten Felds waren einen Tick kräftiger.' : 'Wenn ich unten auf meine Leiste gedrückt habe, hat mir ein winziger Punkt das beste Feld gezeigt.'}</p>
     <p class="bigstat">${followed.length} / ${peeked.length}</p>
     <p class="small">Mal gespickt und den Engine-Zug gespielt (${pct}%)</p>
     <div class="reveal-list">${rows}</div>`

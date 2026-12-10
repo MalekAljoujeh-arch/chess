@@ -115,8 +115,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-radius: 50%; background: var(--hint); pointer-events: none; z-index: 4;
 }
 .coord {
-  position: absolute; font-size: 10px; font-weight: 700; pointer-events: none; z-index: 1; opacity: 0.85;
+  position: absolute; font-size: 10px; font-weight: 600; pointer-events: none; z-index: 3; opacity: 0.6;
 }
+.coord.hl { opacity: 1; font-weight: 800; }
 .coord.file { right: 3px; bottom: 1px; }
 .coord.rank { left: 3px; top: 1px; }
 .sq.l .coord { color: var(--dark); }

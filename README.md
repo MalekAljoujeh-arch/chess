@@ -6,11 +6,12 @@ Schlichte Schach-App für Pass-and-Play auf einem Handy, mit verstecktem Stockfi
 
 | Was | Wie |
 |---|---|
-| Hinweis anzeigen | Untere Spielerleiste gedrückt halten. Ein winziger blasser Punkt erscheint unten rechts im Zielfeld. Loslassen blendet ihn aus. |
+| Hinweis (Standard: Koordinaten) | Buchstabe und Zahl des Zielfelds am Brettrand sind einen Tick kräftiger als die übrigen. Kein Drücken nötig. |
+| Hinweis (Modus Punkt) | Untere Spielerleiste gedrückt halten. Ein winziger blasser Punkt erscheint im Zielfeld. Loslassen blendet ihn aus. |
 | Geheime Einstellungen | Logo oben links ca. 1 Sekunde gedrückt halten |
 | Auflösung | Dreimal schnell aufs Logo tippen |
 
-Geheime Einstellungen: Farbe, die Hilfe bekommt (Weiß / Schwarz / Aus), menschlicher Modus (zeigt manchmal den zweit- oder drittbesten Zug, wenn er höchstens 0,7 Bauern schlechter ist), Bedenkzeit der Engine, Startfeld zusätzlich markieren.
+Geheime Einstellungen: Anzeige (Koordinaten oder Punkt), Farbe, die Hilfe bekommt (Weiß / Schwarz / Aus), menschlicher Modus (zeigt manchmal den zweit- oder drittbesten Zug, wenn er höchstens 0,7 Bauern schlechter ist), Bedenkzeit der Engine, Startfeld zusätzlich markieren.
 
 Das Brett dreht sich nie automatisch. Partie und Einstellungen bleiben nach dem Neuladen erhalten.
 
